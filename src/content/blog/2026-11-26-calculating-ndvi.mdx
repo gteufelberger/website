@@ -3,7 +3,7 @@ title: "Using remote sensing to estimate plant health"
 description: "How to calculate NDVI"
 heroImage: "../../assets/posts/2026-ndvi/zurich-ndvi.png"
 tags: [remote sensing]
-lastModified: 2026-11-27
+lastModified: 2026-12-07
 ---
 
 Satellites are cool.
@@ -28,6 +28,12 @@ This gives us a value between $-1$ and $+1$, where $+1$ implies a very healthy (
 
 Comparing these values with the visible light bands can show as whether what looks to be a green and healthy forest is actually healthy or not.
 Cool!
+
+Try it yourself:
+
+import NdviCalculator from "../../components/blog/posts/NdviCalculator.svelte";
+
+<NdviCalculator client:only="svelte" />
 
 To see it in action you can use for example the [Copernicus browser](https://browser.dataspace.copernicus.eu/) which gives you access to public satellite data and allows you to look at specific preprocessed layers, such as NDVI.
 
