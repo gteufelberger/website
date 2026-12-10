@@ -1,0 +1,54 @@
+---
+title: '"Why is there a Waifu on my website?!"'
+description: "How AI and organisations being cheap is causing the internet to be populated with an anime character."
+---
+
+TL;DR: https://en.wikipedia.org/wiki/Anubis_(software)
+
+---
+
+If you've been browsing the web, especially beyond just Google, Twitter, YouTube, TikTok, and co, you might have come accross this character
+
+![Anubis pensive image](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Anubis_challenge_screen_%28dark%29.png/1920px-Anubis_challenge_screen_%28dark%29.png)
+
+When I first encountered it on my university's GitLab instance it caught me a bit by surprise.
+I wasn't expecting to see an anime character when trying to open a merge request for some code I just pushed.
+I didn't think too much of it however, until I saw it appear again and again in different places of the web.
+
+So I looked into it.
+And by looking into it I mean I managed to look up the name before the usually very brief loading screen, shown in the image above, vanished :P
+
+What's displaying the loading screen is [Anubis](https://anubis.techaro.lol/).
+It's a piece of software that adds a [proof-of-work](https://en.wikipedia.org/wiki/Proof_of_work) challenge to a website.
+The idea is that, based on some heuristics, it will require the browser accessing the website to perform some calculations before the website can be accessed, which in turn requires scrapers to spend compute resources in order to access the site.
+
+This of course is not a full blocker but the increased cost can be enough to deter or at least slow down scrapers.
+
+The computation itself is just a [SHA256](https://en.wikipedia.org/wiki/SHA-2) hash with Anubis giving a random number to the browser that needs to be concatenated with a number provided by the browser such that the resulting SHA256 hash has a required number of leading zeroes.
+The number of zeroes required is defined as the diffulty.
+The more zeroes, the longer it takes to find a corresponding hash.
+While this is done, Anubis analyses the browser to determine whether it's a legimate user.[^1]
+
+[^1]: See Anubis documentation on [GitHub](https://github.com/TecharoHQ/anubis/blob/c7971de2bd79d4b132bb314165a1ba2301b2b257/docs/docs/design/why-proof-of-work.mdx)
+
+To see this in action you can try to find the nonce for a given random string yourself:
+
+import AnubisHashPow from "../../components/blog/posts/AnubisHashPow.svelte";
+
+<AnubisHashPow client:load />
+
+While the computation is happening, the loading screen with [the mascot](https://bsky.app/profile/techaro.lol/post/3lluaw6y5zs2j) is shown.
+
+Of course there is an unbranded version available called [BotStopper](https://anubis.techaro.lol/docs/admin/botstopper) that costs ≥50$/month and changes the anime character with generic customisable icons but it seems most organisations did not allocate the budget for it or are simply to cheap as I have noticed even university websites just going with the default.
+
+In fact, checking the search engine [Shodan](<https://en.wikipedia.org/wiki/Shodan_(website)>) which allows us to search for different website attributes, most opted for the free "Anubis" rather than "BotStopper":
+
+**Anubis:**
+
+https://www.shodan.io/search?query=Set-Cookie+techaro.lol-anubis
+
+**BotStopper:**
+
+https://www.shodan.io/search?query=botstopper
+
+And that's why there's a Waifu on your website :3
