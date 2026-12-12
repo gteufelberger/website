@@ -33,7 +33,7 @@ const blog = defineCollection({
     description: z.string().optional(),
     pubDate: z.coerce.date(),
     shortDescription: z.string().optional(),
-    lastModified: z.coerce.date().optional(),
+    changeLog: z.record(z.iso.date(), z.string()).optional(),
     heroImage: z.string().optional(),
     tags: z.array(z.string()).optional(),
     customOGImage: z.string().optional(),
@@ -49,7 +49,7 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     pubDate: z.coerce.date(),
-    lastModified: z.coerce.date().optional(),
+    changeLog: z.record(z.iso.date(), z.string()).optional(),
     // pins the project to the top of the listing
     featured: z.boolean().optional(),
     repo: z.url().optional(),

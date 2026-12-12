@@ -16,3 +16,13 @@ export const getProjects = async () => {
 
   return posts;
 };
+
+// Render changelog as list
+export function renderChangelog(changelog: Record<string, string>): string {
+  let result = "";
+  // Key should be date and value the description of the change
+  for (const key of Object.keys(changelog)) {
+    result += `${key}: ${changelog[key]}\n`;
+  }
+  return result;
+}

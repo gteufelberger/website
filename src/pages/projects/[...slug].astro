@@ -6,7 +6,7 @@ import Header from "$components/Header.astro";
 import Footer from "$components/Footer.astro";
 import { Image } from "astro:assets";
 import FormattedDate from "$components/FormattedDate.astro";
-import { getProjects } from "../../utils";
+import { getProjects, renderChangelog } from "../../utils";
 import Tag from "$components/Tag.astro";
 import { SHOW_IMAGES } from "../../config.ts";
 
@@ -54,10 +54,21 @@ if (replacedHero && !images[replacedHero])
             {post.data.pubDate.getFullYear()}
           </time>
           {
-            post.data.lastModified && (
-              <span class="text-base-500 dark:text-base-400">
+            post.data.changeLog && (
+              <span
+                class="text-base-500 dark:text-base-400"
+                title={renderChangelog(post.data.changeLog)}
+              >
                 {" · updated "}
-                <FormattedDate date={post.data.lastModified} />
+                <FormattedDate
+                  date={
+                    new Date(
+                      Object.entries(post.data.changeLog)[
+                        Object.keys(post.data.changeLog).length - 1
+                      ][0],
+                    )
+                  }
+                />
               </span>
             )
           }
