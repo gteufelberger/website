@@ -1,0 +1,33 @@
+---
+title: "ROS bag uploader for automated data processing"
+pubDate: 2024-10-06
+changeLog: { "2026-12-12": "Publish project retroactively" }
+---
+
+As part of my work for the [HELIOS](https://aris-space.ch/helios-2024/) project when I participated in the student rocketry team [ARIS](https://aris-space.ch/) I reengineered the data processing pipeline.
+
+The goal of project HELIOS was to further develop a bi-liquid[^1] rocket engine such that the successor team can then integrate it into a sounding rocket.
+As part of this we ran multiple engine tests.
+[^1]: liquid oxygen, liquid ethanol
+
+Previously all results from engine tests were stored on a mini-pc located in the [ETH Hangar](https://www.innovationparkzurich.com/en/discover-stories/eth-hangar-new-forms-of-research).
+This meant that if anyone wanted to analyse the test results they had to travel all the way to the Hangar.
+If you however as a student spend most of your time at the university, this means a 30' detour plus another 15' to set everything up.
+Quite inconvenient if you are already mostly time bound.
+
+As such I invested some time into reengineering the data procesing pipeline such that all test results get uploaded to a hosted virtual machine.
+From there all ARIS members have read-only access to it to download the results and run the analysis scripts on their own laptops.
+No more needing to go to the hangar to perform the analysis :)
+
+The system has since been expanded on by successor teams, switching to more efficient databases [^2] and overhauling the processing pipeline for their own needs.
+[^2]: [InfluxDB](https://www.influxdata.com/)
+
+The old code is still public on GitHub
+
+Database ingestion setup
+
+https://github.com/aris-space/helios-database
+
+Data analysis scripts
+
+https://github.com/aris-space/helios-data-analysis
