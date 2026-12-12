@@ -26,6 +26,12 @@ function blogLoader() {
   };
 }
 
+const ai0rwx_values = [
+  "AI:0",
+  "AI:R",
+  "AI:W",
+  "AI:X",
+];
 const blog = defineCollection({
   loader: blogLoader(),
   schema: z.object({
@@ -37,6 +43,7 @@ const blog = defineCollection({
     heroImage: z.string().optional(),
     tags: z.array(z.string()).optional(),
     customOGImage: z.string().optional(),
+    ai0rwx: z.enum(ai0rwx_values).optional(),
   }),
 });
 
@@ -56,6 +63,7 @@ const projects = defineCollection({
     url: z.url().optional(),
     tags: z.array(z.string()).optional(),
     heroImage: z.string().optional(),
+    ai0rwx: z.enum(ai0rwx_values).optional(),
   }),
 });
 
