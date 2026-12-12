@@ -8,6 +8,30 @@
   let isCalculating = $state(false);
   let challengePassed = $derived(hash.startsWith("0".repeat(difficulty)));
 
+  const estimatedTime = [
+    "Instantly",
+    "Instantly",
+    "<1ms",
+    "~1 second",
+    "<10 seconds",
+    "<30 seconds",
+    "a few minutes",
+    "a few hours",
+    "over a day",
+    "about a month",
+    "more than a year",
+    "almost two decades",
+    "multiple centuries",
+    "multiple millenia",
+    "why are you still going higher?!",
+    "please stop!",
+    "seriously it's enough!!",
+    "well, hope you're having fun",
+    "but seriously stop now",
+    "ok bye",
+    "-",
+  ];
+
   function randomString() {
     const minLength = 5;
     const maxLength = 20;
@@ -94,7 +118,11 @@
       min="0"
       max="64"
       bind:value={difficulty}
-    /><br /><br />
+    />
+    Calculation time: {estimatedTime[
+      Math.max(0, Math.min(estimatedTime.length - 1, difficulty))
+    ]}
+    <br /><br />
   </form>
 
   <div
